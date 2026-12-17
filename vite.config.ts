@@ -17,9 +17,20 @@ export default defineConfig(() => ({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ["three", "@react-three/fiber", "@react-three/drei"],
-          motion: ["motion", "gsap", "lenis"],
+        manualChunks(id) {
+          if (
+            id.includes("node_modules/three") ||
+            id.includes("node_modules/@react-three")
+          ) {
+            return "three";
+          }
+          if (
+            id.includes("node_modules/motion") ||
+            id.includes("node_modules/gsap") ||
+            id.includes("node_modules/lenis")
+          ) {
+            return "motion";
+          }
         },
       },
     },
