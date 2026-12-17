@@ -1,78 +1,34 @@
-import { lazy, Suspense, useState } from "react";
 import { motion } from "motion/react";
-import { Box, ImageIcon, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { siteContent } from "@/content/site";
 import { SECTION_REVEAL } from "@/lib/motion";
 import { SpotlightReveal } from "@/components/effects/spotlight-reveal";
 import { DitherExplosion } from "@/components/effects/dither-explosion";
 import { BeforeAfterHero } from "@/components/effects/before-after-hero";
-import { cn } from "@/lib/utils";
 
-const ExplodedView = lazy(() =>
-  import("@/components/effects/exploded-view").then((m) => ({
-    default: m.ExplodedView,
-  }))
-);
-
-function HydrofarmMedia({ image, title }: { image: string; title: string }) {
-  const [mode, setMode] = useState<"3d" | "photo">("photo");
-
+function HydrofarmShowcase({ image, title }: { image: string; title: string }) {
   return (
-    <div className="space-y-2.5">
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] text-lab-muted">
-          VISUALISASI SISTEM
-        </span>
-        <div className="inline-flex rounded-lg border border-lab-hairline bg-lab-bg p-0.5 font-mono text-[11px]">
-          <button
-            type="button"
-            onClick={() => setMode("3d")}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors",
-              mode === "3d"
-                ? "bg-lab-surface text-lab-cyan"
-                : "text-lab-muted hover:text-lab-text"
-            )}
-          >
-            <Box className="h-3 w-3" />
-            3D Arsitektur
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("photo")}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-colors",
-              mode === "photo"
-                ? "bg-lab-surface text-lab-cyan"
-                : "text-lab-muted hover:text-lab-text"
-            )}
-          >
-            <ImageIcon className="h-3 w-3" />
-            Preview App
-          </button>
-        </div>
+    <div className="group relative overflow-hidden rounded-xl border border-lab-cyan/30 bg-[#0B1216] shadow-[0_14px_40px_rgba(0,0,0,0.45)] transition-colors duration-300 hover:border-lab-cyan/60">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(circle at 80% 15%, rgba(34,211,238,0.16), transparent 55%)",
+        }}
+      />
+      <div className="relative z-10 flex items-center justify-between border-b border-lab-hairline bg-lab-bg/75 px-3.5 py-2 font-mono text-[10px] tracking-wider text-lab-muted">
+        <span className="text-lab-cyan">HYDROFARM_IOT // FIELD_TELEMETRY</span>
+        <span>ESP8266 · REALTIME</span>
       </div>
-
-      {mode === "3d" ? (
-        <Suspense
-          fallback={
-            <div className="flex h-72 items-center justify-center rounded-xl border border-lab-hairline bg-lab-bg font-mono text-xs text-lab-muted sm:h-80">
-              MEMUAT 3D ARSITEKTUR...
-            </div>
-          }
-        >
-          <ExplodedView className="h-72 sm:h-80" />
-        </Suspense>
-      ) : (
-        <div className="overflow-hidden rounded-xl border border-lab-hairline bg-[#080B0D]">
-          <img
-            src={image}
-            alt={`Tampilan proyek ${title}`}
-            loading="lazy"
-            className="h-72 w-full object-contain sm:h-80"
-          />
-        </div>
-      )}
+      <div className="relative z-10 overflow-hidden p-2 sm:p-3">
+        <img
+          src={image}
+          alt={`Tampilan proyek ${title}`}
+          loading="lazy"
+          className="aspect-[16/9] w-full rounded-lg object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        />
+      </div>
     </div>
   );
 }
@@ -145,7 +101,7 @@ export function ProjectsSection() {
 
                       <div className="lg:col-span-7">
                         {project.featuredEffect === "explodedView" && (
-                          <HydrofarmMedia
+                          <HydrofarmShowcase
                             image={project.image}
                             title={project.title}
                           />

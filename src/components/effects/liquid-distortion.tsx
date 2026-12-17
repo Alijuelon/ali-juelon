@@ -41,14 +41,14 @@ const FRAGMENT_SHADER = `
     float n = noise(uv * 4.0 + uTime * 0.15) * 0.5 + noise(uv * 8.0 - uTime * 0.1) * 0.25;
     vec2 distorted = uv + vec2(n - 0.35) * (0.04 + ripple * 0.09);
 
-    vec3 bg = vec3(0.039, 0.043, 0.051);
+    vec3 bg = vec3(0.075, 0.088, 0.110);
     vec3 cyan = vec3(0.133, 0.827, 0.933);
     vec3 amber = vec3(0.961, 0.620, 0.043);
 
-    float cyanBand = smoothstep(0.35, 0.85, noise(distorted * 3.0 + vec2(0.0, uTime * 0.08)));
-    float amberBand = smoothstep(0.55, 0.95, noise(distorted * 2.5 - vec2(uTime * 0.06, 0.0)));
+    float cyanBand = smoothstep(0.30, 0.85, noise(distorted * 3.0 + vec2(0.0, uTime * 0.08)));
+    float amberBand = smoothstep(0.50, 0.95, noise(distorted * 2.5 - vec2(uTime * 0.06, 0.0)));
 
-    vec3 col = bg + cyan * cyanBand * (0.07 + ripple * 0.14) + amber * amberBand * 0.045;
+    vec3 col = bg + cyan * cyanBand * (0.10 + ripple * 0.16) + amber * amberBand * 0.065;
     gl_FragColor = vec4(col, 1.0);
   }
 `;
