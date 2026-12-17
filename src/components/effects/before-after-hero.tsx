@@ -71,7 +71,7 @@ export function BeforeAfterHero({ className }: BeforeAfterHeroProps) {
         onPointerMove={(e) => {
           if (e.buttons === 1) updateFromClientX(e.clientX);
         }}
-        className="relative h-64 w-full cursor-ew-resize select-none overflow-hidden rounded-xl border border-lab-hairline bg-lab-bg sm:h-72"
+        className="relative h-64 w-full cursor-ew-resize select-none overflow-hidden rounded-xl border border-lab-hairline bg-lab-bg sm:h-80"
       >
         {/* AFTER Layer (full width underneath) */}
         <div className="absolute inset-0">
