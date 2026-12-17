@@ -1,5 +1,5 @@
 // Narrative: Transisi dari preloader ke hero terasa seperti masuk ke dalam instrumen laboratorium sistem.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { features, siteContent } from "@/content/site";
 import { useMotionCapability } from "./reduced-motion";
@@ -11,15 +11,20 @@ interface InfiniteZoomProps {
 export function InfiniteZoom({ onComplete }: InfiniteZoomProps) {
   const { reducedMotion } = useMotionCapability();
   const [visible, setVisible] = useState(true);
+  const completedRef = useRef(false);
 
   useEffect(() => {
-    const duration = !features.infiniteZoom || reducedMotion ? 450 : 2500;
+    if (completedRef.current) return;
+    const duration = !features.infiniteZoom || reducedMotion ? 450 : 3000;
     const timer = window.setTimeout(() => {
+      completedRef.current = true;
       setVisible(false);
       onComplete?.();
     }, duration);
     return () => window.clearTimeout(timer);
-  }, [reducedMotion, onComplete]);
+    // Intentionally run once on mount so splash never replays twice
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <AnimatePresence>
@@ -45,33 +50,59 @@ export function InfiniteZoom({ onComplete }: InfiniteZoomProps) {
               <motion.div
                 initial={{ scale: 0.72, opacity: 0.15 }}
                 animate={{ scale: 1.55, opacity: 0.65 }}
-                transition={{ duration: 2.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 2.85, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-lab-grid absolute inset-0"
               />
-              {/* Layer 2: Reticle Rings */}
+
+              {/* Layer 2: Ambient Radial Light Halo */}
+              <motion.div
+                initial={{ scale: 0.55, opacity: 0 }}
+                animate={{ scale: [0.55, 1.15, 1.35], opacity: [0, 0.85, 0.25] }}
+                transition={{ duration: 2.85, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute h-[420px] w-[420px] rounded-full blur-3xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(34,211,238,0.28) 0%, rgba(245,158,11,0.12) 45%, transparent 72%)",
+                }}
+              />
+
+              {/* Layer 3: Sweeping Light Beam */}
+              <motion.div
+                initial={{ x: "-60%", opacity: 0 }}
+                animate={{ x: "60%", opacity: [0, 0.7, 0] }}
+                transition={{ duration: 2.4, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-y-0 w-1/3 -skew-x-12 blur-2xl"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(34,211,238,0.22), transparent)",
+                }}
+              />
+
+              {/* Layer 4: Reticle Rings with Glow */}
               <motion.div
                 initial={{ scale: 0.45, opacity: 0 }}
-                animate={{ scale: 1.75, opacity: [0, 0.75, 0.4, 0] }}
-                transition={{ duration: 2.3, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute h-64 w-64 rounded-full border border-lab-cyan/45"
+                animate={{ scale: 1.75, opacity: [0, 0.8, 0.4, 0] }}
+                transition={{ duration: 2.8, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute h-64 w-64 rounded-full border border-lab-cyan/50 shadow-[0_0_40px_rgba(34,211,238,0.28)]"
               />
               <motion.div
                 initial={{ scale: 0.3, opacity: 0 }}
-                animate={{ scale: 1.35, opacity: [0, 0.5, 0.25, 0] }}
-                transition={{ duration: 2.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute h-44 w-44 rounded-full border border-lab-amber/40"
+                animate={{ scale: 1.35, opacity: [0, 0.55, 0.25, 0] }}
+                transition={{ duration: 2.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute h-44 w-44 rounded-full border border-lab-amber/45 shadow-[0_0_30px_rgba(245,158,11,0.2)]"
               />
-              {/* Layer 3: Telemetry Label & Name */}
+
+              {/* Layer 5: Telemetry Label & Name */}
               <motion.div
                 initial={{ scale: 0.88, opacity: 0 }}
                 animate={{ scale: 1.06, opacity: [0, 1, 1, 1, 0] }}
-                transition={{ duration: 2.35, times: [0, 0.18, 0.55, 0.85, 1] }}
+                transition={{ duration: 2.85, times: [0, 0.15, 0.55, 0.85, 1] }}
                 className="relative z-10 text-center"
               >
-                <span className="inline-block rounded-full border border-lab-cyan/40 bg-lab-surface/90 px-3.5 py-1 font-mono text-[11px] tracking-[0.22em] text-lab-cyan">
+                <span className="inline-block rounded-full border border-lab-cyan/50 bg-lab-surface/90 px-3.5 py-1 font-mono text-[11px] tracking-[0.22em] text-lab-cyan shadow-[0_0_24px_rgba(34,211,238,0.25)]">
                   INIT // INSTRUMENTATION LAB
                 </span>
-                <p className="mt-4 font-display text-2xl font-bold tracking-[0.14em] text-lab-text sm:text-3xl">
+                <p className="mt-4 font-display text-2xl font-bold tracking-[0.14em] text-lab-text drop-shadow-[0_0_24px_rgba(34,211,238,0.35)] sm:text-3xl">
                   {siteContent.person.name}
                 </p>
                 <p className="mt-2 font-mono text-xs text-lab-muted">
