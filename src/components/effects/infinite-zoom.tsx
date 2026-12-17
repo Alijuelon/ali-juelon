@@ -13,7 +13,7 @@ export function InfiniteZoom({ onComplete }: InfiniteZoomProps) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const duration = !features.infiniteZoom || reducedMotion ? 380 : 1250;
+    const duration = !features.infiniteZoom || reducedMotion ? 450 : 2500;
     const timer = window.setTimeout(() => {
       setVisible(false);
       onComplete?.();
@@ -27,7 +27,7 @@ export function InfiniteZoom({ onComplete }: InfiniteZoomProps) {
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeOut" } }}
+          exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
           className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-lab-bg"
         >
           {!features.infiniteZoom || reducedMotion ? (
@@ -35,7 +35,7 @@ export function InfiniteZoom({ onComplete }: InfiniteZoomProps) {
               <p className="font-mono text-xs tracking-[0.25em] text-lab-cyan">
                 LOADING INSTRUMENTATION
               </p>
-              <p className="mt-2 text-lg font-semibold tracking-wider text-lab-text">
+              <p className="mt-2 font-display text-lg font-semibold tracking-wider text-lab-text">
                 {siteContent.person.name}
               </p>
             </div>
@@ -43,30 +43,39 @@ export function InfiniteZoom({ onComplete }: InfiniteZoomProps) {
             <div className="relative flex h-full w-full items-center justify-center">
               {/* Layer 1: Zooming Grid */}
               <motion.div
-                initial={{ scale: 0.75, opacity: 0.15 }}
-                animate={{ scale: 1.5, opacity: 0.6 }}
-                transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ scale: 0.72, opacity: 0.15 }}
+                animate={{ scale: 1.55, opacity: 0.65 }}
+                transition={{ duration: 2.35, ease: [0.22, 1, 0.36, 1] }}
                 className="bg-lab-grid absolute inset-0"
               />
-              {/* Layer 2: Reticle Ring */}
+              {/* Layer 2: Reticle Rings */}
               <motion.div
-                initial={{ scale: 0.5, opacity: 0 }}
-                animate={{ scale: 1.65, opacity: [0, 0.7, 0] }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute h-64 w-64 rounded-full border border-lab-cyan/40"
+                initial={{ scale: 0.45, opacity: 0 }}
+                animate={{ scale: 1.75, opacity: [0, 0.75, 0.4, 0] }}
+                transition={{ duration: 2.3, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute h-64 w-64 rounded-full border border-lab-cyan/45"
+              />
+              <motion.div
+                initial={{ scale: 0.3, opacity: 0 }}
+                animate={{ scale: 1.35, opacity: [0, 0.5, 0.25, 0] }}
+                transition={{ duration: 2.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute h-44 w-44 rounded-full border border-lab-amber/40"
               />
               {/* Layer 3: Telemetry Label & Name */}
               <motion.div
                 initial={{ scale: 0.88, opacity: 0 }}
-                animate={{ scale: 1.08, opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 1.15, times: [0, 0.25, 0.75, 1] }}
+                animate={{ scale: 1.06, opacity: [0, 1, 1, 1, 0] }}
+                transition={{ duration: 2.35, times: [0, 0.18, 0.55, 0.85, 1] }}
                 className="relative z-10 text-center"
               >
-                <span className="inline-block rounded border border-lab-cyan/40 bg-lab-surface/90 px-3 py-1 font-mono text-[11px] tracking-[0.22em] text-lab-cyan">
+                <span className="inline-block rounded-full border border-lab-cyan/40 bg-lab-surface/90 px-3.5 py-1 font-mono text-[11px] tracking-[0.22em] text-lab-cyan">
                   INIT // INSTRUMENTATION LAB
                 </span>
-                <p className="mt-3 text-xl font-semibold tracking-[0.16em] text-lab-text sm:text-2xl">
+                <p className="mt-4 font-display text-2xl font-bold tracking-[0.14em] text-lab-text sm:text-3xl">
                   {siteContent.person.name}
+                </p>
+                <p className="mt-2 font-mono text-xs text-lab-muted">
+                  BACKEND · IOT TELEMETRY · AI/ML
                 </p>
               </motion.div>
             </div>

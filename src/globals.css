@@ -42,9 +42,16 @@
   html {
     background-color: var(--bg);
     color: var(--text);
-    font-family: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     scroll-behavior: auto;
     overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
   }
 
   body {
