@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0A0B0D" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="2" />
+  <circle cx="52" cy="12" r="3.5" fill="#22D3EE" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    fill="#E6E8EB"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="1"
+  >
+    AJS
+  </text>
+</svg>
