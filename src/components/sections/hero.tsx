@@ -1,22 +1,14 @@
-import { useRef } from "react";
 import { ArrowDownRight, Mail } from "lucide-react";
 import { siteContent } from "@/content/site";
 import { GravityHeadline } from "@/components/effects/gravity-headline";
 import { MagneticType } from "@/components/effects/magnetic-type";
-import { LiquidDistortion } from "@/components/effects/liquid-distortion";
 
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
   return (
     <section
       id="hero"
-      ref={sectionRef}
       className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-lab-hairline pt-16"
     >
-      <LiquidDistortion containerRef={sectionRef} />
-      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="mb-6 flex flex-wrap items-center gap-3 font-mono text-xs text-lab-muted">
           <span className="rounded-full border border-lab-cyan/40 bg-lab-surface/80 px-3 py-1 text-lab-cyan">

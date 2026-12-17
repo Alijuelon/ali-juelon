@@ -1,5 +1,5 @@
-// Narrative: Latar hero bergerak seperti permukaan cairan data yang bereaksi terhadap kecepatan kursor.
-import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+// Narrative: Latar cairan data dan grid instrumen mengalir kontinu di seluruh halaman dari Hero hingga Kontak.
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { features } from "@/content/site";
@@ -53,7 +53,11 @@ const FRAGMENT_SHADER = `
   }
 `;
 
-function LiquidPlane({ pointerRef }: { pointerRef: React.MutableRefObject<{ x: number; y: number; speed: number }> }) {
+function LiquidPlane({
+  pointerRef,
+}: {
+  pointerRef: React.MutableRefObject<{ x: number; y: number; speed: number }>;
+}) {
   const { invalidate } = useThree();
   const uniforms = useMemo(
     () => ({
@@ -100,52 +104,44 @@ function LiquidPlane({ pointerRef }: { pointerRef: React.MutableRefObject<{ x: n
   );
 }
 
-export function LiquidDistortion({ containerRef }: { containerRef: React.RefObject<HTMLElement | null> }) {
+export function LiquidDistortion({ global = false }: { global?: boolean }) {
   const { reducedMotion, isMobile, isCoarsePointer } = useMotionCapability();
-  const [inView, setInView] = useState(true);
   const pointerRef = useRef({ x: 0.5, y: 0.5, speed: 0.2 });
 
   const useWebGL =
     features.liquidDistortion && !reducedMotion && !isMobile && !isCoarsePointer;
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el || !useWebGL) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
+    if (!useWebGL) return;
 
     const onMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
+      const nx = e.clientX / window.innerWidth;
+      const ny = e.clientY / window.innerHeight;
       const dist = Math.hypot(nx - pointerRef.current.x, ny - pointerRef.current.y);
       pointerRef.current.x = nx;
       pointerRef.current.y = ny;
       pointerRef.current.speed = Math.min(1, dist * 12);
     };
 
-    el.addEventListener("mousemove", onMove);
-    return () => {
-      observer.disconnect();
-      el.removeEventListener("mousemove", onMove);
-    };
-  }, [containerRef, useWebGL]);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [useWebGL]);
 
-  if (!useWebGL || !inView) {
+  const wrapperClass = global
+    ? "pointer-events-none fixed inset-0 z-0 opacity-90"
+    : "pointer-events-none absolute inset-0 opacity-90";
+
+  if (!useWebGL) {
     return (
       <div
         aria-hidden="true"
-        className="liquid-fallback-bg pointer-events-none absolute inset-0 opacity-90"
+        className={`liquid-fallback-bg ${wrapperClass}`}
       />
     );
   }
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-90">
+    <div aria-hidden="true" className={wrapperClass}>
       <Suspense fallback={<div className="liquid-fallback-bg h-full w-full" />}>
         <Canvas
           dpr={[1, 2]}
