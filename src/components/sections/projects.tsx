@@ -10,7 +10,7 @@ import { BeforeAfterHero } from "@/components/effects/before-after-hero";
 import { cn } from "@/lib/utils";
 
 function HydrofarmMedia({ image, title }: { image: string; title: string }) {
-  const [mode, setMode] = useState<"3d" | "photo">("3d");
+  const [mode, setMode] = useState<"3d" | "photo">("photo");
 
   return (
     <div className="space-y-2.5">
