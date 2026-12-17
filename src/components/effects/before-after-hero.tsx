@@ -143,37 +143,18 @@ function BeforePanel() {
 
 function AfterPanel() {
   return (
-    <div className="flex h-full w-full flex-col justify-between bg-[#0B1014] p-4 pt-11">
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 font-mono text-xs text-lab-cyan">
+    <div className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#0B1014]">
+      <img
+        src="/images/simda-after.png"
+        alt="Dashboard SIMDA Laravel RBAC"
+        className="absolute inset-0 h-full w-full object-cover object-top opacity-90"
+      />
+      <div className="relative z-10 flex items-center justify-between border-t border-lab-hairline bg-lab-bg/90 px-4 py-2 font-mono text-[11px] text-lab-cyan backdrop-blur-sm">
+        <span className="inline-flex items-center gap-1.5">
           <Zap className="h-3.5 w-3.5" />
-          <span>Laravel + MySQL RBAC · Pencarian 40% Lebih Cepat</span>
-        </div>
-        <div className="overflow-hidden rounded border border-lab-cyan/25 bg-lab-surface/80">
-          <div className="grid grid-cols-3 border-b border-lab-hairline px-3 py-1.5 font-mono text-[10px] text-lab-muted">
-            <span>KODE STANDAR</span>
-            <span>ROLE AKSES</span>
-            <span className="text-right">STATUS</span>
-          </div>
-          {[
-            { code: "STD-01.Visi", role: "Auditor", status: "VERIFIED" },
-            { code: "STD-04.SDM", role: "Admin Prodi", status: "INDEXED" },
-            { code: "STD-09.Luaran", role: "Kaprodi", status: "READY" },
-          ].map((row) => (
-            <div
-              key={row.code}
-              className="grid grid-cols-3 items-center border-b border-lab-hairline/60 px-3 py-1.5 font-mono text-[11px] last:border-none"
-            >
-              <span className="text-lab-text">{row.code}</span>
-              <span className="text-lab-muted">{row.role}</span>
-              <span className="text-right text-lab-cyan">{row.status}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex items-center justify-between border-t border-lab-hairline pt-2 font-mono text-[11px] text-lab-cyan/90">
+          Laravel RBAC · 40% Lebih Cepat
+        </span>
         <span>HKI No. EC002025186412</span>
-        <span>QUERY: &lt; 45ms</span>
       </div>
     </div>
   );

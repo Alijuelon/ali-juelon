@@ -64,6 +64,15 @@ export function ProjectsSection() {
                       {project.impact}
                     </p>
 
+                    <div className="mt-4 overflow-hidden rounded-lg border border-lab-hairline bg-lab-bg">
+                      <img
+                        src={project.image}
+                        alt={`Tampilan proyek ${project.title}`}
+                        loading="lazy"
+                        className="aspect-video w-full object-cover object-top"
+                      />
+                    </div>
+
                     <div className="mt-5 flex flex-wrap gap-2">
                       {project.stack.map((tech) => (
                         <DitherExplosion key={tech}>
