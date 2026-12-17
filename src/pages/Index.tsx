@@ -1,7 +1,7 @@
+import { lazy, Suspense } from "react";
 import { ReducedMotionProvider } from "@/components/effects/reduced-motion";
 import { ScrollChoreographyEngine } from "@/components/effects/scroll-choreography";
 import { InfiniteZoom } from "@/components/effects/infinite-zoom";
-import { LiquidDistortion } from "@/components/effects/liquid-distortion";
 import { NavBar } from "@/components/nav";
 import { HeroSection } from "@/components/sections/hero";
 import { AboutSection } from "@/components/sections/about";
@@ -10,6 +10,12 @@ import { ProjectsSection } from "@/components/sections/projects";
 import { SkillsSection } from "@/components/sections/skills";
 import { EducationSection } from "@/components/sections/education";
 import { ContactSection } from "@/components/sections/contact";
+
+const LiquidDistortion = lazy(() =>
+  import("@/components/effects/liquid-distortion").then((m) => ({
+    default: m.LiquidDistortion,
+  }))
+);
 
 export default function Index() {
   return (
@@ -27,7 +33,9 @@ export default function Index() {
       <NavBar />
 
       <div className="relative min-h-screen bg-lab-bg text-lab-text">
-        <LiquidDistortion global />
+        <Suspense fallback={<div className="liquid-fallback-bg pointer-events-none fixed inset-0 z-0 opacity-90" />}>
+          <LiquidDistortion global />
+        </Suspense>
         <div
           aria-hidden="true"
           className="bg-lab-grid pointer-events-none fixed inset-0 z-0 opacity-35"

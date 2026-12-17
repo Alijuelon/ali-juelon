@@ -123,14 +123,23 @@ export function ParticlePortrait({ className }: ParticlePortraitProps) {
 
     let rafId = 0;
     let paused = document.hidden;
+    let inView = true;
     const onVis = () => {
       paused = document.hidden;
     };
     document.addEventListener("visibilitychange", onVis);
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+
     const render = () => {
       rafId = requestAnimationFrame(render);
-      if (paused) return;
+      if (paused || !inView) return;
 
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i++) {
@@ -160,6 +169,7 @@ export function ParticlePortrait({ className }: ParticlePortraitProps) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
       canvas.removeEventListener("mousemove", onMove);
       canvas.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);

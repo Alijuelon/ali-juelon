@@ -1,13 +1,18 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { motion } from "motion/react";
 import { Box, ImageIcon, ShieldCheck } from "lucide-react";
 import { siteContent } from "@/content/site";
 import { SECTION_REVEAL } from "@/lib/motion";
 import { SpotlightReveal } from "@/components/effects/spotlight-reveal";
 import { DitherExplosion } from "@/components/effects/dither-explosion";
-import { ExplodedView } from "@/components/effects/exploded-view";
 import { BeforeAfterHero } from "@/components/effects/before-after-hero";
 import { cn } from "@/lib/utils";
+
+const ExplodedView = lazy(() =>
+  import("@/components/effects/exploded-view").then((m) => ({
+    default: m.ExplodedView,
+  }))
+);
 
 function HydrofarmMedia({ image, title }: { image: string; title: string }) {
   const [mode, setMode] = useState<"3d" | "photo">("photo");
@@ -49,7 +54,15 @@ function HydrofarmMedia({ image, title }: { image: string; title: string }) {
       </div>
 
       {mode === "3d" ? (
-        <ExplodedView className="h-72 sm:h-80" />
+        <Suspense
+          fallback={
+            <div className="flex h-72 items-center justify-center rounded-xl border border-lab-hairline bg-lab-bg font-mono text-xs text-lab-muted sm:h-80">
+              MEMUAT 3D ARSITEKTUR...
+            </div>
+          }
+        >
+          <ExplodedView className="h-72 sm:h-80" />
+        </Suspense>
       ) : (
         <div className="overflow-hidden rounded-xl border border-lab-hairline bg-[#080B0D]">
           <img
