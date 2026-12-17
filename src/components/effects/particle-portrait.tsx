@@ -91,7 +91,8 @@ export function ParticlePortrait({ className }: ParticlePortraitProps) {
           const b = data[idx + 2];
           const a = data[idx + 3];
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (a > 80 && lum > 28) {
+          const isRedBackdrop = r > 175 && g < 95 && b < 85;
+          if (a > 80 && lum > 28 && !isRedBackdrop) {
             particles.push({
               ox: x,
               oy: y,
